@@ -515,7 +515,11 @@ def wire_fencing(
     sub_ens["tis_set"]["maxlength"] = ens_set["tis_set"]["maxlength"]
 
     succ_seg = 0
-    for i in range(ens_set["tis_set"].get("n_jumps", 2)):
+    n_jumps = ens_set["tis_set"].get("n_jumps", 2)
+    if isinstance(n_jumps, list):
+        n_jumps = n_jumps[int(ens_set["ens_name"])]
+
+    for i in range(n_jumps):
         logger.debug("Trying a new web with Wire Fencing, jump %i", i)
         success, trial_seg, status = shoot(
             sub_ens, new_segment, engine, start_cond=("L", "R")
